@@ -1,0 +1,19 @@
+server:
+  port: 9090
+spring:
+  application:
+    name: greeting-service
+  cloud:
+    config:
+      enabled: false
+management:
+  endpoints:
+    web:
+     exposure:
+         include: health,info,metrics,loggers,env # Em dev pode usar "*" para expor tudo
+         exclude: shutdown # Garante que endpoints críticos ficam bloqueados
+     health:
+      show-details: ALWAYS
+greeting-service:
+  greeting: "Ciao"
+  default-value: "Mundo"
